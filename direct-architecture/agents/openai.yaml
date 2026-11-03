@@ -1,0 +1,4 @@
+interface:
+  display_name: "Direct Architecture"
+  short_description: "Write architecture plans for direct projects"
+  default_prompt: "Use $direct-architecture to question the core architectural decisions, research useful precedents, then write architecture-plan-<topic-slug>.md with Paradigm: direct at the repository root."

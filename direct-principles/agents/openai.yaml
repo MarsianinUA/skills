@@ -1,0 +1,4 @@
+interface:
+  display_name: "Direct Principles"
+  short_description: "Design principles for direct (data-and-functions) TS backend code"
+  default_prompt: "Use $direct-principles when shaping data, functions, modules, state, or granularity on a direct project, and sections 2, 3, 5, 6 while writing method bodies on an OOP project; cite its sections in plans and code."

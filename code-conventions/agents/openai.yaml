@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Conventions"
+  short_description: "Global TypeScript backend conventions"
+  default_prompt: "Use $code-conventions when writing or reviewing TypeScript backend code; the project's own conventions file refines and overrides it."

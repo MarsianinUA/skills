@@ -1,0 +1,4 @@
+interface:
+  display_name: "Direct Taste"
+  short_description: "Readability rules for direct code: names, layout"
+  default_prompt: "Use $direct-taste when writing or reviewing code for readability in either paradigm: names, function shape, layout, and the reading tests."

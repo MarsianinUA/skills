@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Review And Quality"
+  short_description: "Multi-axis read-only code review before merge"
+  default_prompt: "Use $code-review-and-quality to review this change for correctness, readability, architecture, security, performance, and verification quality; report findings without editing."

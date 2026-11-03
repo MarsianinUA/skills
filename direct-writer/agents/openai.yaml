@@ -1,0 +1,4 @@
+interface:
+  display_name: "Direct Writer"
+  short_description: "Implement an approved plan, then simplify and review in subagents"
+  default_prompt: "Use $direct-writer to implement the approved plan step by step under $direct-taste, $code-conventions and the plan's design vocabulary, verify each step, then have $simplify-code and $code-review-and-quality check the diff in fresh subagents, apply their findings, and report."

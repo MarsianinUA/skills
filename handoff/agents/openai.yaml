@@ -1,0 +1,4 @@
+interface:
+  display_name: "Handoff"
+  short_description: "Compact the conversation into a handoff document"
+  default_prompt: "Use $handoff to write a handoff document at the repository root so a fresh agent can continue this work."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DDD Language"
+  short_description: "Tactical DDD rules for blueprints and implementation"
+  default_prompt: "Use $ddd-language when the architecture plan's Domain / DDD Check is Light or Full to translate contexts, ACLs, and aggregates into folders, files, classes, and types."

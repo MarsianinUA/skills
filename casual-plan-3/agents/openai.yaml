@@ -1,0 +1,4 @@
+interface:
+  display_name: "Casual Plan 3"
+  short_description: "Plan code changes for approval, then hand them to the writer"
+  default_prompt: "Use $casual-plan-3 to inspect this repository, prepare a change plan for my approval, then hand the approved plan to $direct-writer."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Structure Blueprint Writer"
+  short_description: "Turn architecture plans into structure blueprints"
+  default_prompt: "Use $structure-blueprint-writer to resolve the open structural decisions in the architecture plan, then write structure-blueprint-<topic-slug>.md at the repository root."

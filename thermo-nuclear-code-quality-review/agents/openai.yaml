@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thermo-Nuclear Code Quality Review"
+  short_description: "Extremely strict read-only maintainability audit"
+  default_prompt: "Use $thermo-nuclear-code-quality-review to audit this change for structural regressions, weak abstractions, giant files, and spaghetti growth; report only, do not edit."

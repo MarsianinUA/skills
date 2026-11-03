@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture Plan Writer"
+  short_description: "Write architecture handoff plans"
+  default_prompt: "Use $architecture-plan-writer to question the core architectural decisions, research useful precedents, then write architecture-plan-<topic-slug>.md at the repository root."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research"
+  short_description: "Investigate a question against primary sources into a Markdown note"
+  default_prompt: "Use $research to investigate this question against primary sources in a background agent and save the findings as a Markdown file in the repository."

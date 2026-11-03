@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simplify Code"
+  short_description: "Simplify completed changes without behavior drift"
+  default_prompt: "Use $simplify-code to simplify the completed change while preserving behavior, public contracts, and verification."

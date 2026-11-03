@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Language"
+  short_description: "OOP-first design rules and pattern buckets for TS backends"
+  default_prompt: "Use $design-language when choosing between classes and functions, assigning a design pattern, or reviewing structural decisions on an OOP project."

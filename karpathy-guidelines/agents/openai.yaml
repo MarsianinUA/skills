@@ -1,0 +1,4 @@
+interface:
+  display_name: "Karpathy Guidelines"
+  short_description: "Behavioral guardrails against common LLM coding mistakes"
+  default_prompt: "Use $karpathy-guidelines while writing, reviewing, or refactoring code: surface assumptions, keep changes surgical and simple, and verify each step."

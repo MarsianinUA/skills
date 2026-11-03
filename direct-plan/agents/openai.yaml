@@ -1,0 +1,4 @@
+interface:
+  display_name: "Direct Plan"
+  short_description: "Turn architecture plans into direct plans for the writer"
+  default_prompt: "Use $direct-plan to resolve the open structural decisions in the architecture plan, then write direct-plan-<topic-slug>.md at the repository root."

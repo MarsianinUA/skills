@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing Great Skills"
+  short_description: "Reference for writing and editing skills well"
+  default_prompt: "Use $writing-great-skills when writing or editing a skill: choose invocation, arrange the information hierarchy, prune no-ops, and pick leading words."

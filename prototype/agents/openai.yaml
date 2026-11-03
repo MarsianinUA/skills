@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prototype"
+  short_description: "Answer a design question with a throwaway experiment"
+  default_prompt: "Use $prototype to build the smallest throwaway code that answers this question, run it in a disposable container, and report the observed output."
