@@ -9,7 +9,7 @@ Turn a finished architecture plan into a structure blueprint that an implementat
 
 This skill is the phase between `$architecture-plan-writer` and code.
 
-Apply `$caveman-lite` to all user-facing prose in both gates and the final blueprint. The architecture plan, this workflow, and `references/blueprint-template.md` define the required substance; compression changes wording only.
+Apply the rules of `communication-style` to all user-facing prose in both gates and the final blueprint: read `../communication-style/SKILL.md`. The architecture plan, this workflow, and `references/blueprint-template.md` define the substance; these rules change wording only.
 
 ## Input
 

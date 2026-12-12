@@ -1,0 +1,4 @@
+interface:
+  display_name: "Communication Style"
+  short_description: "The owner's rules for chat and for any text"
+  default_prompt: "Use $communication-style to answer me in chat and to write or edit this text by my rules."

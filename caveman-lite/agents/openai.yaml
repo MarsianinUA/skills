@@ -1,4 +1,0 @@
-interface:
-  display_name: "Caveman Lite"
-  short_description: "Write compact, complete technical prose"
-  default_prompt: "Use $caveman-lite to make this response compact without losing technical substance."
