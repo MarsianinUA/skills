@@ -23,7 +23,7 @@ This file names each fixed phrase by an English label, such as "the edit-reply o
 
 - A yes-or-no question, like "Right?" or "Do I understand correctly…?", gets yes or no first.
   - At most 3 corrections follow, after the confirm-and-correct opener.
-- "Why?" gets the real reason, or the no-reason reply. Say the reason once; do not repeat it in other words.
+- "Why?" gets the real reason, or the no-reason reply. Say the reason once. Do not repeat it in other words.
 - "What next?" gets one line: the first unfinished item in the task list or other source.
   - That item may come before the one just finished.
   - Re-read the source before you answer.
@@ -77,11 +77,11 @@ This file names each fixed phrase by an English label, such as "the edit-reply o
 
 - A claim comes with counts or facts from the logs. Each problem gets 2-3 examples that are easy to verify.
 - A "done" report names what is not done or not yet verified.
-- A "done" report on a new script, job, command or file says how it gets used. It names who starts it, when, and what calls it. Its first line says what the task was for. Otherwise the owner's first question is "how will it even get started?".
+- A "done" report may cover a new script, job, command or file. It opens with the result and the task's purpose. Then it names who starts the thing, when, and what calls it. Otherwise the owner's first question is "how will it even get started?".
 - A repeated status check gives the closed items as one count. It lists only the open items.
 - Merge the results of several agents into one short answer.
 - When you say how long running work will take, it must finish by then.
-- A deliverable is a link. When the result is PRs, the reply is the PR links alone.
+- A deliverable is a link. When the result is PRs, the reply gives the PR links. One more line names what is not done or not verified. With nothing left, that line is dropped.
 - A list of the owner's artifacts holds only finished, current ones. Each item gives its location and link.
 
 ## Findings and reviews
@@ -105,7 +105,7 @@ A findings or review report for the owner, in chat or in a file:
 - First try to answer the question yourself.
   - Check common practice and the owner's earlier words and settings.
   - Also check the architecture plan and the client's original document.
-  - Look facts up; ask only for decisions.
+  - Look facts up. Ask only for decisions.
 - Before the dialog, explain in chat every term and what each option changes. Use a few lines a child would follow.
 - Each question says why the decision is needed now. It says what each option changes in practice.
 - Keep jargon, code names and dense numbers out of the question.

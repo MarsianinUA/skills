@@ -45,6 +45,7 @@ The rule files refer to these phrases by their English labels. Angle brackets ma
 
 - The deadline-and-result heading is «Срок и результат».
 - The bottom-line heading is «Итог».
+- The summary heading is «Суть».
 - The deviation template is «Бриф: … / У нас: … / Почему: …».
 - The reader's-choice line is «выбор за <сторона>».
 - The decision table head is «Рекомендуем | Альтернатива | Чем хуже».

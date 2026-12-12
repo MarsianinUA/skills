@@ -15,7 +15,7 @@ Each row gives the checks that one kind of text needs.
 | Any rework of form | Its kind's checks, then the loss check |
 | Any list of findings | Validator, before the owner sees it |
 
-Translations and forwarded text count as text that leaves the team. Reviews and audits are lists of findings. Scored review rounds run only when the owner asks.
+Translations and forwarded text count as text that leaves the team. So does a document for the manager. A chat message or a weekly report to the manager stays inside until forwarded. Reviews and audits are lists of findings. Scored review rounds run only when the owner asks.
 
 Some events add a check:
 - After a change to a big document, run the coherence check.
@@ -32,7 +32,7 @@ The cleanup pass is the last editing pass on text that leaves the team. When the
   3. Run the list again on the rewritten sentences. A fix often brings in a new stock phrase.
 - It fixes every break of references/rules.md. It keeps facts, numbers, scope and the owner's choices.
 - It asks what still makes the text read as machine-written, and fixes that.
-- A text the owner wrote by hand gets findings, not edits. Each finding gives the quote, the pattern and a short fix. The owner edits.
+- A finished text the owner wrote and gave for review gets findings, not edits. Each finding gives the quote, the pattern and a short fix. The owner edits.
 
 ## Fact check
 
@@ -40,7 +40,7 @@ A fresh agent runs it where § Checks by stakes lists it. It runs after the clea
 - Trace every figure, date and claim to a primary file, never to a digest.
   - Where files disagree, the newer wins and the plan wins over all.
   - The owner's decisions count as sources.
-- Read qualifiers and scope, not only numbers. Numbers rarely go wrong; these do:
+- Read qualifiers and scope, not only numbers. Numbers rarely go wrong. These do:
   - claims stronger than the source;
   - facts lost while shortening;
   - meaning shifted by rewording or by merged rows;
@@ -92,7 +92,7 @@ A report gets a separate pass for logic, readability and a single possible readi
 
 - Each round, two fresh agents on two models review in parallel.
   - They share one prompt and get no target score.
-  - They score criteria 1-10; for a client document these are clarity, simplicity, structure and redundancy.
+  - They score criteria 1-10. For a client document these are clarity, simplicity, structure and redundancy.
   - They rank issues by impact.
   - Each issue has its place, a quote of at most 15 words, and a fix.
   - A top 10 closes the review.
@@ -106,7 +106,7 @@ A report gets a separate pass for logic, readability and a single possible readi
   - catch-all appendices;
   - contradicting numbers and length.
 - Recount numbers by script before each round.
-- Measure the real length; page estimates are off by up to 3 pages.
+- Measure the real length. Page estimates are off by up to 3 pages.
 
 ## Working on a text with the owner
 
@@ -115,7 +115,7 @@ A report gets a separate pass for logic, readability and a single possible readi
   - Fix every similar place below it.
   - Leave the text above, because the owner has read it.
 - The owner's hand edits are the current version of the text. Re-read the place from disk before every edit. Never restore over them from a backup.
-- Rough text the owner inserts is context. Polish it to fit.
+- Rough notes the owner inserts during joint editing are a draft. Polish them to fit the document.
 - While the owner composes a text, run no side checks or experiments.
 - After a decision, sync documents by changing only lines that already mention it. Add nothing. A client spec changes only when the interface changes.
 - The owner reads the change before a commit. The summary before a commit is written for that reading.
@@ -132,9 +132,7 @@ Every brief for an agent that writes, cleans, checks or reviews text contains:
 
 Write the brief in English, in plain sentences.
 
-The owner's own brief form is in references/words-ru.md § Fixed phrases and templates.
-
-The owner may ask you to brief another agent that will work with them. That brief says to discuss first and edit nothing, and it gives the path to references/chat.md.
+The owner may ask you to brief another agent that will work with them directly. Write that brief in Russian. It takes the owner's own brief form, in references/words-ru.md § Fixed phrases and templates. It says to discuss first and edit nothing, and it gives the path to references/chat.md.
 
 ## A big document
 

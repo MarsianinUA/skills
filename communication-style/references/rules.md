@@ -6,8 +6,9 @@ This file names each fixed phrase by an English label, such as "the example mark
 
 - Merge two sentences about one thing into one short sentence. A start and an end are one sentence. Alternatives of one decision ("X, or else Y") stay one sentence.
 - Split two reasons, or two facts joined by a comma, into two sentences or bullets. One duty carries one stated reason.
+- Merge when the second sentence only repeats or completes the first. Split when each part has its own number, reason or actor.
 - Give every sentence a subject and a verb. Verbless text belongs only in tables and diagrams.
-- Split a chain joined by semicolons into sentences.
+- A semicolon ends only a list item. Inside a sentence, use a period instead.
 - Name the actor, in the reader's word: "the bot user". Use the passive only when the actor is unknown or does not matter: "times are given in UTC".
 - A conclusion gives its reason and a number: "Arkham does not fit, because it sees 2 of 7 markets".
 - A refusal names the replacement: "no calls, only code".
@@ -15,7 +16,7 @@ This file names each fixed phrase by an English label, such as "the example mark
 - State a mechanism as what happens, not as a failure scenario. A numbered step says only what happens at that step.
 - State a consequence only up to its first direct effect.
   - When "Otherwise…" reads badly, state the purpose: "At start-up the bot fetches missed alerts at once, without waiting for the next signal".
-- People act; a phase or a document does not. Rewrite "The MVP will not give" as who gets what, and when.
+- People act. A phase or a document does not. Rewrite "The MVP will not give" as who gets what, and when.
 - The verb claims no more than was done or found.
   - Evidence verbs rise in strength: observed, suggests, shows, proves.
   - "Considered" fits when not every option was tested.
@@ -40,7 +41,7 @@ This file names each fixed phrase by an English label, such as "the example mark
 - A justification nobody questions becomes the rule it implies. A history that taught a lesson becomes a rule with its consequence.
 - Give facts, not ratings: "fast" becomes "in 2 seconds".
   - Say what a thing does, as a mechanism or a number.
-  - A sentence that could stand unchanged in another project's docs says nothing; cut it.
+  - A sentence that could stand unchanged in another project's docs says nothing. Cut it.
 - Put the known first and the new last. The key word or number ends the sentence.
 - Fix an ambiguity by reordering, not by adding qualifiers.
 - Drop a repeated conjunction inside a sentence, such as a second "so that".
@@ -92,10 +93,10 @@ This file names each fixed phrase by an English label, such as "the example mark
 
 - A number stands next to its subject and says what it measures.
 - Unpack a part of a whole, the bad part first. Say what happens to the rest: "Of 76 debts, it misses 7, gets the amount wrong for 55 and right for 14."
-- Say what happens in reality, not the measurement: "shows loans that do not exist"; "understates amounts, by at most 43%".
+- Say what happens in reality, not the measurement: "shows loans that do not exist" or "understates amounts, by at most 43%".
 - A claim about quantity is a count, not "often" or "more".
 - Give numbers in whole units: "32 days", not "31.5 days". Mark an approximate number with "about", the same word throughout. The Russian word is in references/words-ru.md § Grammar and typography. Prose has no ≈ or ~.
-- A derived figure shows its arithmetic and is marked as needing confirmation. An unmeasured number is not given; say when it will be measured.
+- A derived figure shows its arithmetic and is marked as needing confirmation. An unmeasured number is not given. Say when it will be measured.
 - A price says what is bought, for what period, monthly or one-off, and its date: "Polling positions once an hour costs about $3,249 a month, by the price lists of 6 November".
   - An add-on price is tied to its use, never added with "plus".
 - A total says what it includes. Name an excluded item only when the reader would otherwise count it in.
@@ -127,7 +128,6 @@ This file names each fixed phrase by an English label, such as "the example mark
 - An item under any other lead-in is a full sentence with its subject and verb.
 - A paragraph or a bullet holds one topic. Split anything that mixes topics.
 - A bullet is at most 2 lines long, about 160 characters.
-- A sub-step is a sub-bullet.
 - A list whose items are cited by number is numbered.
 - Group items by what the reader does with them, not by the code.
 - Keep the strongest items and drop those that repeat another.
@@ -147,7 +147,7 @@ This file names each fixed phrase by an English label, such as "the example mark
 - A cell states its fact with a verb where it needs one.
 - Every cell of a column holds the same kind of value. The header names the measured quantity: "Time to alert (from block to Slack post)".
 - Status marks are binary: ✅ or ❌ with a reason of 1-4 words.
-  - ❔ means not checked; a lone hyphen (-) means not relevant.
+  - ❔ means not checked. A lone hyphen (-) means not relevant.
   - "Partly" and ⚠️ are out.
   - The legend takes at most one line.
 - Two statuses never share one mark. The same data gets the same status in every row. The legend wording never changes.
@@ -162,7 +162,7 @@ This file names each fixed phrase by an English label, such as "the example mark
 - A table compares or serves a lookup. A two-column "term | description" table becomes a list.
 - Under a table come only detail, exceptions and reasons, one sentence per row.
 - Each decision axis (cost, coverage, timing) gets one merged table. Other places point to it.
-- A table fits the reader's editor (Zed for the owner), so it has few columns. Put a wide matrix in an appendix or a research file.
+- A table has at most 4 columns. It must fit the reader's editor, Zed for the owner. Put a wide matrix in an appendix or a research file.
 - A yes-or-no coverage check is a table. Items that each need a decision or have several problems become sections.
 
 ## Diagrams and code blocks
@@ -216,12 +216,12 @@ This file names each fixed phrase by an English label, such as "the example mark
 - A message, card or PR title states the news with a verb, under 10 words.
 - A section heading inside a document stays a topic phrase.
   - It has one topic and matches its content.
-  - A document has no catch-all appendix; appendices go in order of first mention.
+  - A document has no catch-all appendix. Appendices go in order of first mention.
 - All exclusions go in one out-of-scope list, and nothing in scope goes there. An out-of-scope feature gets no "how it works".
 - Decision-relevant facts never appear only in an appendix or under an unrelated heading.
 - The body describes the main variant. Describe all differences of the alternative in one block.
 - Detail the reader cannot act on goes to a later spec, promised once. Appendices never outweigh the body.
-- Every cross-reference resolves; re-check after moving sections. A cut is made everywhere in one pass, with no stubs.
+- Every cross-reference resolves. Re-check them after moving sections. A cut is made everywhere in one pass, with no stubs.
 - Add a new option to every place the reader acts on. Such places are the contract row, the phase and the totals.
 - Keep scope statements when you cut text.
 - Subjects whose facts differ are not grouped in one sentence.
@@ -277,7 +277,6 @@ Whose text it is decides how the parties are named.
 - Parentheses hold a term or a short gloss. They never replace a dash around a clause and never nest.
 - Bold marks only a diagram caption or a table total. A bold lead word on every line marks machine-written text.
 - Headings are in sentence case.
-- Identifiers go in backticks.
 - A text has no decorative emoji. ✅ and ❌ in tables are data.
 - A text has no footnotes. Put a condition or a source in the cell or sentence it qualifies.
 - English text and code take straight quotes. Russian quotes follow references/words-ru.md.

@@ -40,7 +40,7 @@ These caps hold for chat and text alike:
   - A check runs the section of references/process.md that carries its name. A review with no section of its own runs by its brief.
   - Return the result to the agent that briefed you, in the brief's format. Start no further pass and send nothing to the owner.
 
-A session with the owner usually needs chat and text. A draft shown in chat is a text; the words around it are chat.
+A session with the owner usually needs chat and text. A draft shown in chat is a text. The words around it are chat.
 
 ## Chat steps
 

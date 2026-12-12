@@ -8,12 +8,12 @@ Where a kind's rule here differs from references/rules.md or a word list, the ki
 
 These rules hold for a client, a manager, a partner or an outside vendor. Each kind below adds its own rules.
 - The opening depends on what the document asks of the reader.
-  - A decision document opens with a Summary. It names each decision asked of the reader, numbered, as statements.
+  - A decision document opens with a section under the summary heading. It names each decision asked of the reader, numbered, as statements.
   - An overview of a deliverable opens with the deadline-and-result heading.
   - A descriptive brief has no summary section. A note the reader must act on may open with a short bottom-line heading.
 - A limit states its time scope ("not in the MVP", "after acceptance"). It never reads as absolute or as "<party> cannot".
 - A workaround is a concrete thing a user can do, plus the plain limit: "Through the Slack bot, a user can link a wallet to a client by hand. This cannot be derived from the chain."
-- Leave out true details that would start an unwanted side discussion; say nothing false.
+- Leave out true details that would start an unwanted side discussion. Say nothing false.
 - Describe the capability, not who performs it now. Leave out temporary arrangements and slang: "administrator mode", not "admin panel".
 - Phrase your own side's motive diplomatically, as the result for the reader.
 - Leave out vendor contracts, who signs or pays, your own price and internal pass-or-fail gates.
@@ -25,17 +25,15 @@ These rules hold for a client, a manager, a partner or an outside vendor. Each k
 - The text has no question marks. Every sentence states a fact or a decision.
 - Every table shows all its rows.
 - Size is counted in Google Docs pages. A client document has at most 10 pages, and a brief has at most 5. Fewer is better.
-- Client English uses the most elementary, straight wording. Each sentence shows why it belongs in its section.
+- Client English uses plain words and short sentences. A native speaker would say it so to a colleague. It is neither blunt nor childish. Each sentence shows why it belongs in its section.
 - Formatting follows § Formatting of Google Docs, docx and PDF.
 
 ### Decision document
 
 The reader must choose.
-- Sections only list the options.
-- A problem whose options follow below states the problem only.
-- A decision block opens with the problem in one line. The recommendation and its reason follow.
-- Say the reader's-choice line once, in the Summary. Invent no default the sources leave open. A decision the reader has not yet made is never stated as fact.
-- The Summary is the only list of decisions. Each decision gives its options, recommendation, deadline and the section that describes it.
+- A decision section is one short paragraph. It opens with the problem, lists the options and gives the recommendation with its reason. It repeats no ask.
+- Say the reader's-choice line once, in the summary section. Invent no default the sources leave open. A decision the reader has not yet made is never stated as fact.
+- The summary section is the only list of decisions. Each decision gives its options, recommendation, deadline and the section that describes it.
 - Each ask says why it is the reader's job. It also says how much of their effort it takes.
 - Each reader's obligation names who does it and a deadline that fits the phase. Tell the owner which deadlines you inferred.
 - Say who builds and runs each part.
@@ -43,7 +41,6 @@ The reader must choose.
 - A decision table takes the decision table head.
   - Name the alternative outright, with its consequence and cost in full clauses.
   - Remove a row whose alternative is "none".
-- A decision section is one short paragraph.
 - The document ends with the handover checklist.
 
 ### Brief or business note
@@ -70,7 +67,7 @@ The text sets duties for the other side.
 
 It tells a manager what will be delivered, and when.
 - The deadline-and-result heading gives the dates. Then the overview lists what the user will be able to do.
-- It is a few Google Docs pages long, in plain words, with task terms allowed.
+- It is 2-3 Google Docs pages long, in plain words, with task terms allowed.
 - Describe mechanisms, not who operates them. Leave out a section on who does what.
 
 ### Technical spec for outside engineers
@@ -85,7 +82,7 @@ It tells a manager what will be delivered, and when.
   - A few examples of about 20 lines may show one call of a well-known library.
   - Each opens with the example label, naming the language and the library.
   - Run every example before you add it.
-  - Leave out hand-written protocol code; longer examples go to an appendix.
+  - Leave out hand-written protocol code. Longer examples go to an appendix.
 - Every table and code block has the block intro line. Mark invented values with the example marker. Where a value is undefined, there is no example.
 - Placeholders are UPPER_CASE, followed by the placeholder line. Omitted code is marked by a comment.
 - All limits go in one table, under the limits table head.
@@ -97,7 +94,7 @@ It tells a manager what will be delivered, and when.
 - A flow's steps show what the user meets.
 - Internal server checks the user never meets go in a checks table under the steps. Examples are the signature, token expiry and role.
 - A step never claims "only then" when another check follows it.
-- A brief may sell a choice; the spec gives every requirement its own reason.
+- A brief may sell a choice. The spec gives every requirement its own reason.
 - A companion document keeps the first one's section order and title form. It reuses the first document's diagrams unchanged.
 
 ### Check report
@@ -119,7 +116,7 @@ It tells a client or a manager what was checked. Examples are a due diligence an
 ### Plan or architecture document
 
 - A plan, an architecture doc or an agent doc names no prices or tariffs. It also has no cost analysis. Say what is used.
-- Each contract is a code block; the owner wants interfaces as code.
+- Each contract is a code block, because the owner wants interfaces as code.
 - A lite version reads in 10-15 minutes and keeps the full version's headings and order.
   - It has no code blocks and explains terms at first use.
   - Copy every fact change in the full version into the lite version.
@@ -133,7 +130,7 @@ It tells a client or a manager what was checked. Examples are a due diligence an
 ### Agent docs: AGENTS.md, README, skills
 
 - Follow these rules plus the researched conventions of the file type.
-- Skills stay short.
+- A skill's SKILL.md has at most 100 lines.
 - A README holds the shortest project description, in English.
 
 ### Task or gap card for another team
@@ -207,7 +204,7 @@ The access-ask lead-in and a list follow. Leave out "Please do it".
 
 A knowledge-base pin is a pinned Slack message with links to the team's current documents.
 - It holds segments, each with one short line on what it covers. It is in English.
-- It has no emoji and no "current" labels; outdated docs are dropped.
+- It has no emoji and no "current" labels. Outdated docs are dropped.
 - Propose the layout to the owner first.
 
 ### Text the owner says aloud
@@ -278,7 +275,7 @@ The purpose decides the kind.
 - A file pair follows the existing pair's suffixes, such as `.ru.md` and `.en.md`.
 - A Google Doc's title is in the language of its text.
 
-Text that goes out in English, such as a client document, a letter or a report, runs Russian first:
+Three kinds of English text start in Russian. They are a client document, a vendor letter and a public report. README files, PR text, commits and agent docs are written in English directly. The three kinds run these steps:
 1. Write a Russian draft, in chat or in a `.ru.md`.
 2. The owner reads and edits it.
 3. Write native English, by the publication bullet of this section.

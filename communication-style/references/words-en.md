@@ -29,6 +29,7 @@ This section gives the English wording of the phrases that the rule files name. 
 
 - The deadline-and-result heading is "Deadline and result".
 - The bottom-line heading is "Bottom line".
+- The summary heading is "Summary".
 - The deviation template is "Brief: … / Design: … / Why: …".
 - The reader's-choice line is "the choice is <party>'s".
 - The decision table head is "Recommended | Alternative | Why it is worse".
@@ -181,8 +182,7 @@ Each row is a Russian expression translated word for word into English. The Russ
 - Name the right agent: "Woof needs Arkham credits", not "Arkham needs".
 - State a fact as a statement, not an instruction: "Woof does not need a wallet list from Foundation."
 - Use the usual term and idiom: "static IPs", "stands in until".
-- System behaviour takes the present simple: "the bot sends an alert". "Will" stays for a pending action. Past events take the past tense.
-- A defining clause takes "that" with no comma. A non-defining clause takes ", which".
+- System behaviour takes the present simple: "the bot sends an alert". "Will" stays for a pending action.
 - Two full clauses take a period, "and" or "but" between them, never a bare comma.
 - Where a Russian dash stood for a verb, repeat the verb: "Arkham sees 2 markets, and Dune sees 7".
 - An arrow in prose becomes words: "then", "leads to". Tables and diagrams keep their arrows.
