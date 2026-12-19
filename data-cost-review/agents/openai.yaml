@@ -1,0 +1,6 @@
+interface:
+  display_name: "Data Cost Review"
+  short_description: "Measure what data costs: copies, memory, process transfer"
+  default_prompt: "Use $data-cost-review to trace the data in this finished change, read the official sources for alternatives, try them in small isolated scripts, and report only what is noticeable in the whole operation. Leave the project unchanged."
+policy:
+  allow_implicit_invocation: false
