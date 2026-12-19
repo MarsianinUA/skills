@@ -1,0 +1,6 @@
+interface:
+  display_name: "Grill Design"
+  short_description: "Settle a software design in rounds of drawn variants"
+  default_prompt: "Use $grill-design to research this design question, show me five drawn variants per round, build each round on my choices, then assemble and review the whole design for my approval."
+policy:
+  allow_implicit_invocation: false
