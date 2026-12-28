@@ -4,7 +4,7 @@ Use this structure for `architecture-plan-<topic-slug>.md`. Omit sections that a
 
 Output guidance:
 
-- Aim for about 350 lines. Shorter is better when the architecture remains clear; longer is acceptable when core contracts, decisions, or precedent research need the space.
+- Match the length to the essence: shorter when it stays clear, longer only when core contracts, decisions, or precedent research need the space.
 - Follow DRY/SSOT: do not duplicate existing or external code, schemas, configs, docs, or long snippets. Link to files, symbols, docs, commits, issues, and source URLs instead.
 - Include short interface shapes only when they define a contract that is not already available by link.
 
@@ -137,7 +137,7 @@ If relevant:
 
 - When structure control is needed, run `$structure-blueprint-writer` next to detail this plan into a structure blueprint before implementation.
 - Use `$karpathy-guidelines`.
-- Satisfy the Simplicity And Robustness Strategy. The change will be reviewed against `$thermo-nuclear-code-quality-review` and `$code-review-and-quality`.
+- Satisfy the Simplicity And Robustness Strategy. The change will be reviewed against `$code-review-and-quality`.
 - Keep branching at the edge named there. A new branch, flag, or cast in the core signals a missing type or a gap in edge validation; stop and revisit the plan rather than adding it.
 - Optional Assumptions may change without asking, unless the change affects a core decision.
 - Prefer existing repository conventions over new abstractions.

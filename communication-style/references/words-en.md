@@ -192,7 +192,7 @@ Each row is a Russian expression translated word for word into English. The Russ
 
 ## Current-model tells, dated
 
-This block follows Graphite "AI Tells" (September 2026) and Wikipedia "Signs of AI writing" (mid-2026). It was checked on 12 December 2026.
+This block follows Graphite "AI Tells" (September 2026) and Wikipedia "Signs of AI writing" (mid-2026). It was checked on 12 December 2026. Claude Opus 5.6 came out on 21 December 2026, and on 28 December Wikipedia had no data on it.
 
 A multiple compares the tell's rate with human text. Review this block at each model release.
 

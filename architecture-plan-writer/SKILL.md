@@ -34,7 +34,7 @@ Gate 1 produces a decision map confirmed by the user. The plan file is created i
 1. Inspect the repository for every answer it holds, before asking.
 2. List the drivers: stakeholder concerns, and the requirements that constrain structure, integration, data ownership, quality attributes, runtime behavior, deployment, or technology choice (ASRs).
 3. Check each Simplicity And Robustness driver and the DDD Lens for relevance.
-4. Read `references/precedent-research.md` and run the research when the change involves: a library, framework, protocol, external API, platform, or standard; security, privacy, performance, observability, data consistency, migrations, or distributed systems; a module boundary or seam that mature projects have already cut (bounded contexts, event contracts, state machines, workflow engines, plugin systems, sync or queue architecture); or a tradeoff where reference implementations reveal common failure modes.
+4. When an open core decision depends on a fact the repository does not hold, read `references/precedent-research.md` and run the research. Such facts are how a library, protocol, platform, or external API behaves; what a standard or a security, privacy, or consistency requirement demands; and how mature projects have cut the same module boundary or seam.
 5. Cut the modules, run the Module Test on each, and classify each dependency (Seams).
 6. Build the decision map: a numbered row per core decision with its concern, the decision, its reversibility (one-way or two-way), and who answered it; plus the optional assumptions (Decision Rules).
 7. Resolve the core decisions in `grill-me` style: one question per message, each with a recommended answer.
@@ -134,5 +134,5 @@ Check DDD relevance on every plan. Fill the template's full Domain / DDD Check o
 ## Plan Style
 
 - Prefer concrete nouns and verbs from the repository and domain.
-- Avoid stock polished terms such as robust, seamless, leverage, unlock, delve, landscape, pivotal, and comprehensive unless the repository or domain already uses them.
+- Say what each part does or guarantees, by its mechanism or a number.
 - Avoid em dashes; use commas, periods, or plain hyphens.

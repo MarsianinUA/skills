@@ -22,51 +22,48 @@ Pipeline: what we want to achieve is the architecture plan; what the structure l
 
 ## 1. Code And Data
 
-- Code lives in functions; data lives in plain data. "Separate code from data in a way that the code resides in functions whose behavior does not depend on data that is encapsulated in the function's context."
+- Code lives in functions; data lives in plain data. A function's behavior depends on its arguments, never on data hidden in its context.
 - Represent data with generic structures, treat it as immutable, keep the schema separate from the representation.
 - Values over state, data over objects, functions over methods, polymorphism a la carte over inheritance.
-- Simple is objective: one strand, unentangled. Easy is relative: near to what you already know. "Simplicity is a choice."
 - The schema matters; the real values and the transformations matter as much. Study the actual data and its frequencies before designing.
 - Mutation and IO live at the edge: a pure core holding the logic paths and no dependencies, an imperative shell holding the dependencies and few paths, plain values on the boundary between them.
 
 ## 2. State And Complexity
 
-- "Complexity is the root cause of the vast majority of problems with software today." Unreliability, late delivery, weak security, and often poor performance derive from it.
-- State is "the single biggest remaining cause of complexity"; control flow is the other major one. Limit and manage both.
+- State is the largest source of complexity, control flow the second. Limit and manage both.
 - Split essential complexity (inherent in the problem as the users see it) from accidental complexity (everything else) and spend the effort on the accidental.
-- Development turns informal requirements into formal ones. "The sole concern when producing the formal requirements must be to ensure that there is no relevant ambiguity in the informal requirements (i.e. that it has no omissions)."
-- "A large fraction of the flaws in software development are due to programmers not fully understanding all the possible states their code may execute in." State arrives as arguments, explicit and visible (on an OOP project: through the constructor, `$design-language`).
+- State arrives as arguments, explicit and visible (on an OOP project: through the constructor, `$design-language`), so a reader can name every state the code may run in.
 - The goal is to understand the system whole; indirection, hidden state, and language magic are the enemy.
 
 ## 3. Method: Solve First, Then Compress
 
-- Solve the problem before designing the code: type out "exactly what I want to happen in each specific case, without any regard to 'correctness' or 'abstraction' or any other buzzword", get it working, then compress.
+- Solve the problem before designing the code: type out what must happen in each specific case, with no abstraction yet, get it working, then compress.
 - Define the base form first: the concrete data shape and the one call that must work, before any layering.
-- "Always write all of the examples of using it that you can think of. Write those first."
-- Efficiency means the development of the code, not only its runtime: structure it "to minimize the amount of human effort necessary to type it, get it working, modify it, and debug it."
-- Pass over the code like a dictionary compressor, making it semantically smaller ("less duplicated or similar code"), not physically smaller.
-- Compressed code reads well: there is little of it, and its vocabulary mirrors "the real 'language' of the problem".
-- Bottom-up: "Starting with the details and repeatedly compressing to arrive at the eventual architecture avoids all the pitfalls of trying to conceive the architecture ahead of time."
-- No general machinery where the job is concrete data: "Solving problems you probably don't have creates more problems you definitely do."
+- Write the examples of using the code first, all that you can think of.
+- Efficiency means the development of the code, not only its runtime: structure it to minimize the human effort to type it, get it working, modify it, and debug it.
+- Pass over the code like a dictionary compressor, making it semantically smaller (less duplicated or similar code), not physically smaller.
+- Compressed code reads well: there is little of it, and its vocabulary mirrors the language of the problem.
+- Bottom-up: start with the details and compress repeatedly until the architecture appears; do not conceive it ahead of time.
+- No general machinery where the job is concrete data.
 - Reuse threshold: one instance stays concrete; at two, extracting is allowed once the shared shape is obvious; at three it is required. The threshold and the wrong-abstraction guard: `simplification.md` Pass 2 item 5 and Pass 1 item 5.
 
 ## 4. Granularity And Layers
 
-- "Never supply a higher-level function that can't be trivially replaced by a few lower-level functions that do the same thing."
+- Supply a higher-level function only when a caller can trivially replace it with a few lower-level functions that do the same thing.
 - A convenience layer leaves the layer beneath intact: a new function on top of the existing calls, not a new parameter inside the old one.
 - Keep granularity continuous: a caller that needs more control steps down one level, never jumps to a far more complex integration.
-- Anything a retained-mode contract (registration, config object, builder) does "should be able to do the exact same thing in immediate-mode by just calling a function."
+- Anything a retained-mode contract (registration, config object, builder) does is also possible in immediate mode, by just calling a function.
 - Data that crosses a boundary is a plain, fully readable type, never an opaque handle behind getters; a caller may read any field. What stays hidden is the mechanism behind the entry and the module's internal state, not the shape of the data.
 - Interfaces simpler than implementations; pull complexity downward: `simplification.md` Pass 2 item 3.
-- "It's OK to accept a solution that's a little ugly if the alternatives are uglier." Judge the total cost, not local aesthetics.
+- Accept a slightly ugly solution when the alternatives are uglier. Judge the total cost, not local aesthetics.
 
 ## 5. Debuggability
 
 - Picture yourself as the programmer debugging this code. How easily do you walk from function to function through the implementation?
 - Debuggability is a design constraint: one of the four costs in section 3, decided at design time.
-- "The real enemy addressed by inlining is unexpected dependency and mutation of state, which functional programming solves more directly and completely."
-- "If a function is only called from a single place, consider inlining it." Seeing every state change in one place is a feature. This applies to private helpers; exported steps of the ladder (section 4) are not candidates.
-- Refuse towers of abstraction you cannot see through: "When you run into a wall, rather than stop, you can dig under it."
+- Inlining fights unexpected dependency and mutation of state; pure functions solve that more directly and completely.
+- Consider inlining a function that is called from a single place. Seeing every state change in one place is a feature. This applies to private helpers; exported steps of the ladder (section 4) are not candidates.
+- Refuse towers of abstraction you cannot see through.
 
 ## 6. Anchors
 
@@ -88,7 +85,7 @@ Type constructs (`type` vs `interface`, enums, discriminants, `readonly`) follow
 
 - Domain data is a plain readonly object type. A transformation returns a new value and leaves its input untouched.
 - Variants are a discriminated union with one exhaustive `switch` and a `never` check, not a class hierarchy.
-- A boolean flag plus a branch inside a shared function is the signal to split the union or add a function on top, never to parameterize further: "If you find yourself passing parameters and adding conditional paths through shared code, the abstraction is incorrect." The direct form of the no-flag rule in `$code-conventions` section 3.
+- A boolean flag plus a branch inside a shared function is the signal to split the union or add a function on top, never to parameterize further. The direct form of the no-flag rule in `$code-conventions` section 3.
 - A function reads its arguments and an explicit `deps` record. No `this`, no module-level mutable `let`. Constants created at load and never written are fine.
 - Derived data is computed by a function, never stored as a second field that can drift.
 - Module-local functions over static-only container classes; data shapes are types, not classes.

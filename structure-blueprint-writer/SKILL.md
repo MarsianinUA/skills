@@ -80,7 +80,7 @@ Contracts and the class map follow the Typing Core of `$code-conventions`: expli
 
 `$design-language` is the normative catalog: paradigm (OOP-first, functions only in named buckets), three pattern buckets (A default tools, B justify before use, C degenerate in JS/TS), and code shape rules (naming, DI, config, errors). Gate 1 recommendations for patterns, class/function split, and naming come from it.
 
-Assign a pattern only under a named axis of change; where no axis exists, specify a direct class and say so explicitly. Every pattern row in the blueprint cites its design-language bucket; a Bucket B pattern records its justification in Gate 1 Decisions; a Bucket C pattern requires an explicit user decision. The blueprint is judged by the same anti-overengineering bar as the implementation (`$karpathy-guidelines`, `$thermo-nuclear-code-quality-review`).
+Assign a pattern only under a named axis of change; where no axis exists, specify a direct class and say so explicitly. Every pattern row in the blueprint cites its design-language bucket; a Bucket B pattern records its justification in Gate 1 Decisions; a Bucket C pattern requires an explicit user decision. The blueprint is judged by the same anti-overengineering bar as the implementation (`$karpathy-guidelines`).
 
 ## Self-Check Before Delivery
 

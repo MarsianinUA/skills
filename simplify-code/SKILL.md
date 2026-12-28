@@ -11,7 +11,7 @@ This is a post-implementation checkpoint, not permission to redesign requirement
 
 ## Report-Only Mode
 
-When the caller asks for report-only mode (a blind pass spawned by `$direct-writer`), run sections 1-3 and 6 and edit nothing. The baseline is the diff, existing tests, and public contracts; there is no plan. For each proposal return: file and line, the change, and why it preserves behavior.
+When the caller asks for report-only mode (a blind pass spawned by `$direct-writer`), run sections 1-3 and 6, edit nothing and run no checks: the caller owns them. The baseline is the diff, existing tests, and public contracts; there is no plan. For each proposal return: file and line, the change, and why it preserves behavior.
 
 ## 1. Fix The Scope And Baseline
 
@@ -40,7 +40,7 @@ For each piece of new code, stop at the first solution that fully satisfies the 
 
 The ladder selects how to implement an approved requirement, never whether to omit it.
 
-## 3. Review Three Axes
+## 3. Review Reuse, Quality, Efficiency And Tests
 
 ### Reuse
 

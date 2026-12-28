@@ -130,7 +130,7 @@ It tells a client or a manager what was checked. Examples are a due diligence an
 ### Agent docs: AGENTS.md, README, skills
 
 - Follow these rules plus the researched conventions of the file type.
-- A skill's SKILL.md has at most 100 lines.
+- A skill's SKILL.md stays under 500 lines. Detail that only some runs need goes to a file in references/.
 - A README holds the shortest project description, in English.
 
 ### Task or gap card for another team

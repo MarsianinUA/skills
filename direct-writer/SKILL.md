@@ -27,9 +27,9 @@ Keep project files read-only until the plan is accepted as input.
 
 In both paradigms:
 
-- `$direct-taste`: names, layout, function shape while writing; its reading tests at the end.
+- `$direct-taste`: names, layout, function shape while writing.
 - `$code-conventions`: typing, errors, async, config, logging, tests. The project's own conventions file overrides it.
-- `$karpathy-guidelines` sections 3 and 4: surgical changes; the step-then-verify loop.
+- `$karpathy-guidelines`: the minimum code, surgical changes.
 - `$simplify-code` (report-only) and `$code-review-and-quality`: once, after every step is implemented and the narrow checks pass, each in a fresh subagent (section 6).
 - `$prototype`: when a step depends on unverified behavior of an API, library, or runtime and a small isolated experiment settles it.
 
@@ -76,15 +76,14 @@ Tests follow `$code-conventions` section 14: a test per new behavior at the modu
 
 ## 6. Finish
 
-1. Run the reading tests of `$direct-taste` section 5 on the finished change. Fix what fails.
-2. Blind passes. Spawn two fresh subagents at once (Codex: `spawn_agent` without forking the context; Claude Code: the Agent tool). A subagent sees the changed code only: never the plan, the conversation, or the reasons for the change. Send each one exactly this, nothing more:
+1. Blind passes. Spawn two fresh subagents at once (Codex: `spawn_agent` without forking the context; Claude Code: the Agent tool). A subagent sees the changed code only: never the plan, the conversation, or the reasons for the change. Send each one exactly this, nothing more:
    - `Use $simplify-code in report-only mode. Scope: <changed files>; diff against <base>.`
    - `Use $code-review-and-quality. Scope: <changed files>; diff against <base>.`
-   Never run these passes in this context. If a subagent cannot be spawned, stop and report the scope, so the user can run them in a new session.
-3. For each finding: apply it, or reject it with a one-line reason. A finding that would change the plan, a user decision, or a requirement is recorded as noticed but not applied, and waits for the user. One round: the fixes do not go back for another review.
-4. Add the comments of `$code-conventions` section 13.
-5. Run the related tests again, then typecheck, linter, and build when configured. Run broader checks when shared or widely imported code changed.
-6. Compare the result with the plan, step by step.
+   The passes only read; the checks run here, in step 4. Never run these passes in this context. If a subagent cannot be spawned, stop and report the scope, so the user can run them in a new session.
+2. For each finding: apply it, or reject it with a one-line reason. A finding that would change the plan, a user decision, or a requirement is recorded as noticed but not applied, and waits for the user. One round: the fixes do not go back for another review.
+3. Add the comments of `$code-conventions` section 13.
+4. Run the related tests again, then typecheck, linter, and build when configured. Run broader checks when shared or widely imported code changed.
+5. Compare the result with the plan, step by step.
 
 Complete when both subagent reports are in, every finding is applied or rejected with a reason, the checks pass, the test volume of `$code-conventions` 14 holds, and every plan step is accounted for.
 

@@ -14,10 +14,10 @@ A prototype is throwaway code that answers a question. This skill extends whiche
 
 ## How
 
-Delegate the experiment to a subagent so the main loop stays free. The subagent:
+Give an experiment that needs several runs to a subagent, so the main loop stays free. Run a small one yourself. Whoever runs it:
 
 1. Writes the smallest code that can answer the question, in a temp directory.
-2. Runs it in a disposable container: `docker run --rm -v <dir>:/app -w /app <stack image>` (node:lts, python:3-slim, ...). The host machine stays clean.
+2. Runs it in a disposable container: `docker run --rm -v <dir>:/app -w /app <stack image>` (node:lts, python:3-slim, ...). The host machine stays clean. In Git Bash on Windows, prefix the command with `MSYS_NO_PATHCONV=1` and write `<dir>` as `C:/...`; otherwise `/app` turns into a Windows path.
 3. Iterates until the question is answered or proven unanswerable, printing the full relevant state after every step - the output is the evidence.
 4. Returns: the question, the code that ran, the observed output verbatim, pitfalls and surprises met along the way, and a one-line verdict.
 

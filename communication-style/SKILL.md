@@ -27,7 +27,7 @@ The skill has three branches: chat, text and pass. § Pick the branch tells them
 8. Spoken. Read each sentence aloud. A person would say it this way to a colleague.
 
 These caps hold for chat and text alike:
-- A sentence carries one fact in 12 words, at most 15. Quotes, code and file paths do not count. Unpacking a number may run longer. Lengths vary: three sentences in a row never sit within 2 words of each other.
+- A sentence carries one fact and can be said in one breath, usually about 12 words. Quotes, code and file paths do not count. Unpacking a number may run longer. Vary the lengths.
 - A paragraph holds at most 3 sentences.
 - No em or en dash appears anywhere. Use a period, a comma, a conjunction or a new sentence. Ranges take the keyboard hyphen: "2-5 minutes".
 

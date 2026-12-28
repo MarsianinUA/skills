@@ -13,7 +13,7 @@ Apply this file only when the architecture plan's "Domain / DDD Check" section s
 
 ## Phase Boundaries
 
-Strategic DDD is decided in the architecture plan and is law downstream: bounded contexts, context map and ACL placement, ubiquitous language, aggregates as ownership units (see `$architecture-plan-writer`, DDD Lens). The blueprint translates those decisions into structure; conflicts go back per the escalation rule of `$structure-blueprint-writer`. Subdomain classification (core / supporting / generic) is not recorded by the pipeline - a named gap, not a rule.
+Strategic DDD is decided in the architecture plan and is law downstream: bounded contexts, context map and ACL placement, ubiquitous language, aggregates as ownership units (see `$architecture-plan-writer`, DDD Lens). The blueprint translates those decisions into structure; conflicts go back per the escalation rule of `$structure-blueprint-writer`.
 
 | Plan decision (closed there) | Structural form in the blueprint | Blueprint section |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ Cite as `ddd-language A: <rule>`.
 The blueprint records the justification in Gate 1 Decisions. Cite as `ddd-language B: <rule> - <justification>`.
 
 - **Aggregate root class** - a class owning a real multi-entity invariant, guarded in its constructor and methods. Allowed only for an ownership unit the plan's Domain / DDD Check names; the justification cites that plan row - a blueprint does not invent aggregates. Design rules: keep aggregates small; reference other aggregates by id, not by object; one transaction mutates one aggregate; cross-aggregate consistency is eventual, via events.
-- **In-process domain events** - the role: aggregates announce past-tense facts and other parts react, replacing direct cross-aggregate calls. The mechanism stays `$design-language` A (Observer via EventEmitter). The default for signalling state change is a NATS integration message; choose in-process events only with a recorded reason.
+- **In-process domain events** - the role: aggregates announce past-tense facts and other parts react, replacing direct cross-aggregate calls. The mechanism stays `$design-language` A (Observer via EventEmitter). The default for signalling state change is the integration mechanism the architecture plan names; choose in-process events only with a recorded reason.
 
 ## Bucket C: Explicit User Decision Required
 

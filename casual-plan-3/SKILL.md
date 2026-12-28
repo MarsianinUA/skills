@@ -30,7 +30,7 @@ Keep replies concise but complete, in the simplest clear language.
 # Settle the Decisions
 
 * A decision is significant when it changes behavior, task scope, a public contract, a data schema, state ownership, error handling, or an integration boundary, or when it is hard to reverse.
-* Research other approaches and compare their code. If another solution needs less code, it is simpler; say so.
+* Where a significant decision is open, look at other approaches and compare their code. If another solution needs less code, it is simpler; say so.
 * Build the change into the design, not on top of it: when a refactor makes the result simpler, plan it.
 * For each open significant decision:
   * When it depends on unverified behavior that a small isolated experiment can settle, run `$prototype`.

@@ -98,7 +98,7 @@ Recommendation (implementer freedom): method bodies, private helpers, internal s
 - Follow `$design-language` for the class/function split and pattern discipline.
 - Follow `$code-conventions` for typing, naming, config access, errors, async, and logging; the project's own conventions file refines and overrides it.
 - When the plan's Domain / DDD Check is Light or Full, follow `$ddd-language` (domain/ purity, value-object form, aggregate rules).
-- The change will be reviewed against `$thermo-nuclear-code-quality-review` and `$code-review-and-quality`.
+- The change will be reviewed against `$code-review-and-quality`.
 - A new branch, flag, cast, or file not present in this blueprint signals a missed decision: stop and ask, do not add it silently.
 - Keep method bodies within the contracts above; tests must cover the listed behaviors.
 ```

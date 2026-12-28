@@ -149,7 +149,7 @@ If relevant:
 
 - Run `$direct-plan` next: it turns Module Boundaries and Contracts into files, types, signatures, and a Build Order; the Steps here become its milestones.
 - Implement with `$direct-writer`. Design rules: `$direct-principles`; reading rules: `$direct-taste`; typing, errors, async, config, logging, tests: `$code-conventions`.
-- Satisfy the Simplicity And Robustness Strategy and the bar of `$thermo-nuclear-code-quality-review` and `$code-review-and-quality`.
+- Satisfy the Simplicity And Robustness Strategy and the bar of `$code-review-and-quality`.
 - Keep branching at the edge named there. A new branch, flag, or cast in the core signals a missing type or a gap in edge validation; stop and revisit the plan rather than adding it.
 - Optional Assumptions may change without asking, unless the change affects a core decision.
 - Prefer existing repository conventions over new abstractions.

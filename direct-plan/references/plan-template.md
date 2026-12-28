@@ -129,6 +129,6 @@ Recommendation (writer freedom): function bodies, non-exported functions and typ
 - Implement with `$direct-writer`; the Build Order is its step list.
 - Design rules: `$direct-principles`. Reading rules: `$direct-taste`. Typing, errors, async, config, logging, tests: `$code-conventions`; the project's own conventions override it.
 - When Domain / DDD is Light or Full, keep `domain/` pure.
-- The change meets the bar of `$thermo-nuclear-code-quality-review` and `$code-review-and-quality`.
+- The change meets the bar of `$code-review-and-quality`.
 - A new file, flag, class, or module-level state not in this plan signals a missed decision: stop and ask, do not add it silently.
 ````

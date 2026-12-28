@@ -48,7 +48,7 @@ Flag independent work serialized without reason, repeated IO or API calls, and r
 
 Prioritize findings in this order:
 
-1. Structural regressions and missed code-judo simplifications.
+1. Structural regressions and missed structural simplifications.
 2. Spaghetti growth and misplaced ownership.
 3. Boundary, contract, and type-model problems.
 4. Unjustified file growth and shallow decomposition.

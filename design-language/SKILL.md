@@ -107,7 +107,7 @@ Legitimate, but the blueprint must record the justification in Gate 1 Decisions.
 
 - **Template Method** - conflicts with composition-over-inheritance; allowed for a stable framework base class (`BaseRepository`, `BaseProtocolService`) that eliminates real, observed duplication across implementations. If the varying steps can be injected as strategies instead, inject them.
 - **Command** - queues, undo/redo, audit logs, CQRS command objects (buses and split read/write models are `$ddd-language` C), serialized operations. For "just call the action" it is ceremony.
-- **Proxy (GoF class)** - lazy init, caching or protecting proxy. Never the native JS `Proxy` (V8 deopts).
+- **Proxy (GoF class)** - lazy init, caching or protecting proxy. Never the native JS `Proxy`: hidden behavior, weak typing, slower on hot paths.
 - **Composite** - only a genuinely tree-shaped domain: catalogs, org structures, ASTs, nested rules.
 - **Bridge** - two independently growing axes of variation (protocol x storage). One axis - plain dependency injection suffices.
 - **Mediator** - orchestration of many interacting components (sagas, workflow coordinators). Simple cases - an event bus.
@@ -125,10 +125,10 @@ Do not put these in a blueprint in their classical form; use the replacement. Ci
 | Abstract Factory (class hierarchy) | Degenerates in JS | Object literal / Map of factory functions |
 | Prototype (GoF cloning) | Language covers it | `structuredClone`, spread, a `clone()` method |
 | Visitor | Double dispatch is alien to JS | Discriminated union + exhaustive `switch` with `never`-check, or Map-dispatch |
-| Flyweight | V8 interns strings and shares hidden classes | Only with memory measurements; a Map cache of immutable objects |
+| Flyweight | Rarely pays off in backend code | Only with memory measurements; a Map cache of immutable objects |
 | Interpreter | Almost always over-engineering | A parser library or a declarative DSL object |
 | Decorator (object chains) | Breaks object shape, unreadable | Wrapper functions, `Symbol`/`WeakMap` metadata, TS `@decorators` |
-| Native JS `Proxy` | V8 deopts | A GoF proxy class (Bucket B) with an explicit interface |
+| Native JS `Proxy` | Hidden behavior, weak typing, slower on hot paths | A GoF proxy class (Bucket B) with an explicit interface |
 | Service Locator | Hidden dependencies | Constructor DI; context object passed explicitly |
 
 ```ts
@@ -149,7 +149,7 @@ Code-writing rules live in `$code-conventions` (single source of truth): typing 
 
 ## Anti-Overengineering Guard
 
-The same bar as `$karpathy-guidelines` and `$thermo-nuclear-code-quality-review`:
+The same bar as `$karpathy-guidelines`:
 
 - A pattern without a named axis of change is a thin wrapper. Delete it from the design.
 - A pattern is a complexity purchase: patterns always add complexity locally, and pay off only when they remove more branching and volume across the structure than they add. If the direct form is the same size, take the direct form.

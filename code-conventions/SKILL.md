@@ -41,13 +41,13 @@ Type constructs:
 
 - `type` for transport/DTO shapes, unions, intersections, mapped types, normalized adapter results; `interface` for object contracts meant to be implemented or extended, especially where declaration merging matters - a port may stay a `type` + token when no merging is needed.
 - Discriminated unions + `never`-exhaustiveness for variant data; literal discriminants (`kind`) are part of the type - the enum-member rule above applies to enums, not to union discriminants.
-- A closed set of named values is an `enum`, or an `as const` object with a derived type when a runtime map of the values is also needed - not a bare string-literal union alias (`type Field = 'sku' | 'price'`): literal unions invite typos and give the set no single home. Variant objects with a literal `kind` are covered by the discriminated-union rule above.
+- A closed set of named values is an `enum`, or an `as const` object with a derived type when a runtime map of the values is also needed - not a bare string-literal union alias (`type Field = 'sku' | 'price'`): a literal union gives the set no single home. Variant objects with a literal `kind` are covered by the discriminated-union rule above.
 - Type annotations over `as` assertions; `satisfies` when checking against a type must not widen inference.
 - Lowercase primitives (`string`, `number`, `boolean`), never boxed. Callbacks whose result is ignored: `() => void`, not `() => any`; don't make callback parameters optional without need. Overloads: specific before general; prefer optional params or unions over extra overloads.
 - `readonly` for immutable fields, `as const` for literal maps.
 - Prefer existing named types. Build a narrowed or compound type (`Pick`, `Omit`, intersection, mapped type) only for a real boundary or a concept with its own meaning; keep the original object and its type through internal data flow, and when a model must be split, extract a named base type and extend it.
 
-tsconfig minimum: `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `verbatimModuleSyntax`, `isolatedModules`, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noFallthroughCasesInSwitch`. Lint base: `no-explicit-any`, `no-floating-promises`, `await-thenable`, `explicit-module-boundary-types`.
+tsconfig minimum: `strict` (the default since TypeScript 6), `noUncheckedIndexedAccess`, `noImplicitOverride`, `verbatimModuleSyntax` in ESM projects or `isolatedModules` in CommonJS ones, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noFallthroughCasesInSwitch`. Lint base: `no-explicit-any`, `no-floating-promises`, `await-thenable`, `explicit-module-boundary-types`.
 
 ## 2. Naming
 
@@ -75,7 +75,7 @@ tsconfig minimum: `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `v
 ## 5. Modules And Imports
 
 - Import order: node built-ins (explicit `node:*`) -> external deps -> workspace/absolute -> relative. One path style per file.
-- `import type` / `export type` for type-only imports (paired with `verbatimModuleSyntax`).
+- `import type` / `export type` for type-only imports. In NestJS, DTO classes and classes injected by constructor type keep a value import: a type-only one is erased at runtime.
 - Narrow, intentional barrels only; no giant catch-all `index.ts`.
 - Framework-agnostic core (types, utils, adapters) stays free of framework imports; runtime wiring lives in the app.
 
@@ -83,7 +83,7 @@ tsconfig minimum: `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `v
 
 - `process.env` is read only in config files and env helpers; runtime code never touches it.
 - Config values enter classes through constructors (cached into `private readonly` fields or private getters) or via provider factories.
-- Native `.env` loading (`process.loadEnvFile` / `--env-file`), no dotenv.
+- Native `.env` loading (`process.loadEnvFile` / `--env-file`), no dotenv. `@nestjs/config` loads `.env` through dotenv unless `ignoreEnvFile: true` is set.
 - Every named value has one of three homes: a user-tunable setting goes to config (`*.config.ts`); universal dimensions and unit values (time units, math scale factors) go to a constants file in the shared layer; domain identity keys (cache namespaces, queue and job names, protocol subjects) go to a `*.constant.ts` / `*.constants.ts` file next to their domain.
 - A constant lives in its home, never loose at the top of a runtime file. Module-private defaults declared inside a `*.config.ts` and assembled into its exported config are config, not an exception.
 
@@ -127,8 +127,8 @@ tsconfig minimum: `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `v
 
 Applies only when the project uses NestJS; everything else in this file applies regardless.
 
-- DTO classes at the HTTP boundary + global `ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true })`.
-- class-validator/class-transformer on the HTTP layer; zod for env/config, cross-service contracts, and shared types with inference; class-validator never inside framework-agnostic packages.
+- The project picks one validation for the HTTP boundary: DTO classes with class-validator and a global `ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true })`, or zod schemas in `@Body({ schema })` with the built-in `StandardSchemaValidationPipe` (NestJS 12+).
+- zod for env/config, cross-service contracts, and shared types with inference; class-validator never inside framework-agnostic packages.
 - Every controller handler declares its status explicitly via `@HttpCode(HttpStatus.<Status>)`; long operations return `202` + tracking id instead of holding the request.
 - `ConfigService.getOrThrow<T>('ns.key')` in runtime code, never `process.env`.
 - Module = feature; app layout `config/` -> `infrastructure/` (cross-cutting + composition root, `APP_*` providers) -> `modules/`. Export from a module only what other modules actually resolve.

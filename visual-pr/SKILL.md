@@ -1,6 +1,7 @@
 ---
 name: visual-pr
-description: Only use when the user explicitly invokes this skill by name.
+description: Create or update the pull request with a one-sentence why, reviewer notes and a visual outline of the change.
+disable-model-invocation: true
 ---
 
 # Describe a Pull Request

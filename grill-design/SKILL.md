@@ -14,7 +14,7 @@ Write to the user by `../communication-style/SKILL.md`, in chat and not through 
 
 ## 1. Research
 
-Read the Rules below. Send subagents to study the code at hand, the official docs, and how mature repositories solve the problem.
+Read the Rules below. Study the code at hand, the official docs, and how mature repositories solve the problem. Give each of these that needs wide reading to its own subagent.
 
 Start the ledger, `grill-design-<topic-slug>.md` in a temp directory outside the repository. It holds the facts with sources, settled choices exactly as drawn, the user's conditions, rejected variants with reasons, and open topics.
 
