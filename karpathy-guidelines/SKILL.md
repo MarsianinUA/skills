@@ -11,7 +11,7 @@ license: MIT
 **Minimum code that solves the problem. Nothing speculative.**
 
 - No features beyond what was asked.
-- No abstractions for single-use code.
+- No abstractions for single-use code. A stage of work in its own function is not one (`$direct-taste` section 2).
 - No "flexibility" or "configurability" that wasn't requested.
 - No error handling for impossible scenarios.
 - Comments follow `$code-conventions` section 13.

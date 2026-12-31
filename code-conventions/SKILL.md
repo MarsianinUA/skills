@@ -56,12 +56,14 @@ tsconfig minimum: `strict` (the default since TypeScript 6), `noUncheckedIndexed
 - `PascalCase` types/classes/interfaces/enums; `camelCase` values/functions/methods; `CONSTANT_CASE` module-level constants and DI tokens. No `I` prefix on interfaces, no `_` prefixes, no Hungarian notation.
 - Booleans start with `is/has/can/should`; never negative names (`isNotActive`).
 - Behavior in names: `fetch/load/sync` for async boundary work, `map*` for pure transforms, `assert*` for throwing checks. Don't name an async external call `get*` when `fetch*` communicates the boundary.
-- Names descriptive, pronounceable, searchable; one word per concept across the codebase.
-- Name by intent, not by concatenating context: the shortest complete name that fits project conventions; do not repeat the enclosing class, nearby fields, or argument names (`Status.Active`, not `Status.StatusActive`).
+- Take the term established in the domain. When there is none, name the thing by what it does or holds.
+- No extra words: the shortest complete name that fits project conventions. Do not repeat the enclosing class, nearby fields, or argument names (`Status.Active`, not `Status.StatusActive`).
+- One thing has one name across the codebase: no synonym in another file, no second variable for a value that already has a name.
+- A number whose meaning is not obvious becomes a named constant; its home is in section 6. Numbers that explain themselves (`0`, `1`, an index step) stay inline.
 
 ## 3. Functions And Methods
 
-- One responsibility per exported function or public method.
+- A method performs one stage of work, and a helper removes repeated code. A function that does neither is not created: `$direct-taste` section 2.
 - Up to two positional parameters carry the data. Everything optional or defaulted goes into one `options` object, destructured with defaults in the signature, never a conditional on presence inside the body. On a direct project an explicit `deps` record is the last parameter (`$direct-principles` 7).
 - No boolean flag parameters: a flag means the function does more than one thing - split it.
 
@@ -84,7 +86,7 @@ tsconfig minimum: `strict` (the default since TypeScript 6), `noUncheckedIndexed
 - `process.env` is read only in config files and env helpers; runtime code never touches it.
 - Config values enter classes through constructors (cached into `private readonly` fields or private getters) or via provider factories.
 - Native `.env` loading (`process.loadEnvFile` / `--env-file`), no dotenv. `@nestjs/config` loads `.env` through dotenv unless `ignoreEnvFile: true` is set.
-- Every named value has one of three homes: a user-tunable setting goes to config (`*.config.ts`); universal dimensions and unit values (time units, math scale factors) go to a constants file in the shared layer; domain identity keys (cache namespaces, queue and job names, protocol subjects) go to a `*.constant.ts` / `*.constants.ts` file next to their domain.
+- Every named value has one of three homes: a user-tunable setting goes to config (`*.config.ts`); universal dimensions and unit values (time units, math scale factors) go to a constants file in the shared layer; domain identity keys (cache namespaces, queue and job names, protocol subjects) and domain numbers (limits, thresholds, codes) go to a `*.constant.ts` / `*.constants.ts` file next to their domain.
 - A constant lives in its home, never loose at the top of a runtime file. Module-private defaults declared inside a `*.config.ts` and assembled into its exported config are config, not an exception.
 
 ## 7. Errors

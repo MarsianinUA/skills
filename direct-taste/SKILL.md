@@ -10,22 +10,22 @@ Rules for the reading surface of code: names, whitespace, function shape, expres
 ## 0. Objective, Escape Hatch, Precedence
 
 - Objective: minimize the time a reader who does not know the codebase needs to understand this code and change it. The test of good code: a reader can tell how to add the next case from this excerpt alone.
-- Budget: a reader holds about four chunks in working memory. A function, condition, or file that asks the reader to hold more is over budget. Inside a long sequential function (section 2) the budget applies per step: what the reader holds within the step, plus the named results of earlier steps that the step reads, each one chunk.
+- Budget: a reader holds about four chunks in working memory. A function, condition, or file that asks the reader to hold more is over budget. Inside a long function (section 2) the budget applies per step: what the reader holds within the step, plus the named results of earlier steps that the step reads, each one chunk.
 - "Clean" and "elegant" are proxies for a lower total cost. Judge by the objective above, never by how the code looks.
 - Costs that count when weighing a fancier shape: harder to understand, more bug-prone, longer source, more complicated source.
 - Escape hatch: a rule below yields when applying it makes the code harder to read.
 - Precedence on a direct project: the project's own conventions, then this file, then `$code-conventions` on the reading topics (names, function shape, layout). The Typing Core of `$code-conventions` is untouched. On an OOP project the plan's Class Map fixes class and public method names, and `$design-language` with `$code-conventions` section 4 governs class shape; this file governs the names, layout, and bodies the writer chooses, with the same precedence.
 - What the formatter and linter enforce is never argued in a review or a plan. `$code-conventions` section 10.
-- This file is a reference, not an editing pass. Cleanup of finished code belongs to `$simplify-code`; the design questions (one caller, two instances, flags) to `$direct-principles`.
+- This file is a reference, not an editing pass. Cleanup of finished code belongs to `$simplify-code`; the design questions (two instances, flags) to `$direct-principles`.
 
 ## 1. Names
 
-`$code-conventions` section 2 holds casing, `is/has/can/should`, `fetch/map/assert`, one word per concept, the file role suffixes, and "name by intent, do not repeat the enclosing context". This section adds only what it lacks.
+`$code-conventions` section 2 holds where a name comes from (the domain term first, then what the thing does or holds), no extra words, one name per thing, named constants for numbers, casing, `is/has/can/should`, `fetch/map/assert`, and the file role suffixes. This section adds only what it lacks.
 
 - The test: a name says what the thing does, contains, or represents. If the reader needs the implementation to learn that, the name has failed.
 - Length follows scope: `e`, `i`, `x` in a one-line callback; full words in a multi-line callback, a function body, and every export.
 - Abbreviations are whole words: `loadHttpUrl`, not `loadHTTPURL`.
-- Red words in a type or function name mean the name has not been chosen yet: `Manager`, `Helper`, `Util`, `Handler`, `Base`, `Common`; standalone `data`, `result`, `temp`, `item`, `process`. Replace with what the thing does or holds. The file role suffixes `.util.ts` and `.helper.ts` of `$code-conventions` section 2 stay: the suffix names the file's role, the name inside the file still has to be specific. `Handler` and `handle*` are fine when the name says what is handled (`handleOrderCreated`); `DataHandler` is not.
+- Red words in a type or function name mean the name has not been chosen yet: `Manager`, `Helper`, `Util`, `Handler`, `Base`, `Common`; standalone `data`, `result`, `temp`, `item`, `process`. Replace with what the thing does or holds. The file role suffixes `.util.ts` and `.helper.ts` of `$code-conventions` section 2 stay: the suffix names the file's role, the name inside the file still has to be specific. `Handler` and `handle*` are fine when the name says what is handled (`handleOrderCreated`); `DataHandler` is not. A term of the domain is not a red word: an `item` of an order.
 - Hard to pick a name is a design signal: the thing is doing two jobs or has no clear job. Fix the design, then name it.
 - Two behaviors get two names: `push_button()` and `highlight_button()`, not one name with a mode.
 - Units live in numeric names: `timeoutMs`, `sizeBytes`, `retryCount`; not in options keys the caller already reads with a type.
@@ -36,13 +36,13 @@ Rules for the reading surface of code: names, whitespace, function shape, expres
 
 ## 2. Function Shape
 
-`$code-conventions` section 3 governs signatures: two positional parameters then an options object, no boolean flag parameters, one responsibility per exported function. This section governs the body.
+`$code-conventions` section 3 governs signatures: two positional parameters then an options object, no boolean flag parameters. This section governs which functions exist, and the body.
 
-- A sequential operation stays one function even when it is long, and its code follows the order of the steps. Conditions: the steps share state and their order is a correctness property.
+- A method performs one stage of work: it takes what the previous stage left and ends in a result or an effect that has a name in the domain. One caller is enough. An operation of several stages is a method that calls them in order.
+- A helper removes repeated code. When to extract: the reuse threshold of `$direct-principles` 3.
+- A function that is neither is not created, and its code stays at the call site. A name for a line or for a condition is a `const`, not a function. Functions that the conventions or the framework require, such as error factories and handlers, are outside this rule.
+- The steps inside one stage stay together in their order, even when the function is long.
 - Bare `{ }` blocks for scoping are not used in TypeScript.
-- A step becomes its own function when a second caller appears (`$direct-principles` 3, two instances), when it is pure and its name adds a concept the reader would otherwise reconstruct, or when it exceeds the working-memory budget of section 0; its result stays one named value.
-- A function with one caller that only names a step is an inlining candidate; a helper that gives a concept a name is not, because the call site reads worse without it.
-- One responsibility per exported function stays law; the exception above is for internal step sequences.
 - Variants that differ by data merge into one function with defaulted parameters; variants that differ by behavior get two names, never a flag. The defaulted parameters live in the `options` object (`$code-conventions` section 3).
 - The signature carries the real inputs and outputs. A caller must see from the parameter list what the call reads and writes, not from documentation of a shared bag.
 - Sibling functions signal errors and take parameters the same way; a reader learns the convention once.
@@ -52,14 +52,14 @@ Rules for the reading surface of code: names, whitespace, function shape, expres
 ```ts
 export async function closeMonth(period: Period, deps: LedgerDeps): Promise<MonthReport> {
   const entries = await deps.ledger.listPosted(period);
-  // ... (body shortened; each section is one screen in the real function)
-
   const bankLines = await deps.bank.listLines(period);
   const adjustments = matchBankLines(entries, bankLines);
 
   return buildMonthReport(period, entries, adjustments);
 }
 ```
+
+`matchBankLines` and `buildMonthReport` are stages, so each is a function with one caller. Sorting the lines by date is a part of matching, so it stays inside `matchBankLines`.
 
 ## 3. Comments
 
@@ -70,7 +70,7 @@ Comments follow `$code-conventions` section 13.
 `$code-conventions` section 10 holds guard clauses, `const` over `let`, newspaper layout, and formatter ownership. This section adds the numbers and the whitespace.
 
 - One empty line between semantic blocks, none inside a block.
-- Nesting stops at three levels. Deeper means an early return or a named step, so the happy path stays flat.
+- Nesting stops at three levels. Deeper means an early return, or a stage that belongs in its own function (section 2), so the happy path stays flat.
 - A condition with more than two clauses, or any expression the eye cannot take in at once, is split into named `const` lines.
 - One ternary per expression. Several conditions take a `switch` or an `if`/`else` chain.
 - Line width comes from the project's formatter; the default for a new project is 120. A complete call or condition stays on one line when it fits.

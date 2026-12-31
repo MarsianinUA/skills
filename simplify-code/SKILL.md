@@ -48,7 +48,7 @@ Find duplicated helpers, hand-rolled standard operations, near-copies, parallel 
 
 ### Quality
 
-Find redundant or derivable state, dead entities created by the change, pass-through wrappers, single-use abstractions, unnecessary parameters, repeated conditionals, deep nesting, leaky boundaries, stringly-typed values, casts, and comments outside `$code-conventions` section 13. Prefer direct, explicit code over dense expressions.
+Find redundant or derivable state, dead entities created by the change, pass-through wrappers, functions that neither perform a stage of work nor remove repeated code (`$direct-taste` section 2), other single-use abstractions, names and unexplained numbers that break `$code-conventions` section 2, unnecessary parameters, repeated conditionals, deep nesting, leaky boundaries, stringly-typed values, casts, and comments outside `$code-conventions` section 13. Prefer direct, explicit code over dense expressions.
 
 ### Efficiency
 

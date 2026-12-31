@@ -42,7 +42,7 @@ Keep replies concise but complete, in the simplest clear language.
 # Write the Plan
 
 * Plan only the behavior the user asked for or approved.
-* Shape the change with `$direct-principles` on a direct project or `$design-language` on an OOP one.
+* Shape the change with `$direct-principles` on a direct project or `$design-language` on an OOP one. Choose the new names by `$code-conventions` section 2 and the new functions by `$direct-taste` section 2, because the writer takes them from the plan as law.
 * State, using only what the investigation supports:
   * `Paradigm: direct` or `Paradigm: OOP`.
   * The current and the intended behavior.

@@ -27,8 +27,8 @@ Keep project files read-only until the plan is accepted as input.
 
 In both paradigms:
 
-- `$direct-taste`: names, layout, function shape while writing.
-- `$code-conventions`: typing, errors, async, config, logging, tests. The project's own conventions file overrides it.
+- `$direct-taste`: which functions exist, their shape, layout, the reading of names. Before a step adds a function, name the stage it performs or the repetition it removes (its section 2).
+- `$code-conventions`: names and constants (its section 2), typing, errors, async, config, logging, tests. The project's own conventions file overrides it.
 - `$karpathy-guidelines`: the minimum code, surgical changes.
 - `$simplify-code` (report-only) and `$code-review-and-quality`: once, after every step is implemented and the narrow checks pass, each in a fresh subagent (section 6).
 - `$prototype`: when a step depends on unverified behavior of an API, library, or runtime and a small isolated experiment settles it.

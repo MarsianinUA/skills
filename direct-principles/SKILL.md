@@ -62,7 +62,7 @@ Pipeline: what we want to achieve is the architecture plan; what the structure l
 - Picture yourself as the programmer debugging this code. How easily do you walk from function to function through the implementation?
 - Debuggability is a design constraint: one of the four costs in section 3, decided at design time.
 - Inlining fights unexpected dependency and mutation of state; pure functions solve that more directly and completely.
-- Consider inlining a function that is called from a single place. Seeing every state change in one place is a feature. This applies to private helpers; exported steps of the ladder (section 4) are not candidates.
+- Inline a private function that is called from a single place and is not a stage of work (`$direct-taste` 2): seeing every state change in one place is a feature. Exported steps of the ladder (section 4) stay.
 - Refuse towers of abstraction you cannot see through.
 
 ## 6. Anchors
@@ -115,7 +115,7 @@ export function settle(order: Order, payment: Payment, deps: SettleDeps): Promis
 - A convenience export is reconstructible: every step it runs is exported and callable by hand in the same order (section 4).
 - Where a registration or config object exists, a one-shot immediate call exists next to it (section 4).
 - A flat sequence of named calls over `pipe` / `compose` / decorator chains: the call stack has to read for a human stepping through it. Named steps that each do real work are not pass-through layers.
-- A private function with one caller is a candidate for inlining (section 5); exported steps are not.
+- A private function with one caller stays only when it is a stage of work (section 5); exported steps stay.
 - Barrels, import order, framework-free core: `$code-conventions` section 5.
 
 ```ts
